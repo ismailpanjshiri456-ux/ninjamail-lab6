@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NinjaMail — Create Stunning Email Campaigns</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header id="top" class="site-header">
+      <div class="container site-header-inner">
+        <a class="brand" href="#top">
+          <img src="img/mail.png" width="180" height="98" alt="">
+          NinjaMail
+        </a>
+        <nav class="main-nav" aria-labelledby="main-links">
+          <h2 class="sr-only" id="main-links">Main navigation</h2>
+          <ul>
+            <li><a href="#features">FEATURES</a></li>
+            <li><a href="#pricing">PRICING</a></li>
+            <li><a href="#services">SERVICES</a></li>
+            <li><a href="#partners">PARTNERS</a></li>
+          </ul>
+        </nav>
+        <a class="button button-small" href="#signup">SIGN UP FREE</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Create Stunning Email Campaigns</h1>
+            <p>
+              Create and launch email campaigns that captivate your customers
+              in just a few clicks.
+            </p>
+            <div class="actions">
+              <a class="button" href="#signup">TRY NOW</a>
+              <a class="button button-outline" href="#demo">GET A DEMO</a>
+            </div>
+          </div>
+          <picture class="hero-photo">
+            <source srcset="img/campaign.webp" type="image/webp">
+            <img
+              src="img/campaign.jpg"
+              width="1360"
+              height="766"
+              alt="A woman creating an email campaign on her laptop"
+              fetchpriority="high"
+            >
+          </picture>
+        </div>
+      </section>
+
+      <section class="demo" id="demo">
+        <div class="container">
+          <div class="demo-inner">
+            <h2>Reach More Customers</h2>
+            <a class="button button-light" href="#features">LEARN HOW</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="feature-content container">
+          <div class="intro">
+            <h2>The source for proven, engaging email campaigns</h2>
+            <p>
+              Whether you’re a startup, small business, e-commerce store, or want
+              to promote your app, NinjaMail has the feature set tailored for your business.
+            </p>
+          </div>
+          <ul class="services" id="services">
+            <li>
+              <picture>
+                <source srcset="img/mobile.webp" type="image/webp">
+                <img
+                  src="img/mobile.jpg"
+                  width="640"
+                  height="506"
+                  alt="A customer reading a message on her phone"
+                  loading="lazy"
+                >
+              </picture>
+              <p>
+                Launch campaigns but also find new customers. Our unique platform
+                handles campaigns from start to end.
+              </p>
+              <a href="#case-studies" aria-label="Learn more about customer campaigns">Learn More &gt;</a>
+            </li>
+            <li>
+              <picture>
+                <source srcset="img/team.webp" type="image/webp">
+                <img
+                  src="img/team.jpg"
+                  width="640"
+                  height="498"
+                  alt="Three colleagues reviewing a campaign together"
+                  loading="lazy"
+                >
+              </picture>
+              <p>
+                Start building and sharing with your team today. NinjaMail is renowned
+                for its industry leading team collaboration tools.
+              </p>
+              <a href="#signup" aria-label="Learn more about team collaboration">Learn More &gt;</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="stories" id="case-studies">
+        <div class="container stories-inner">
+          <h2 class="sr-only">NinjaMail members</h2>
+          <ul class="members">
+            <li>
+              <figure>
+                <picture>
+                  <source srcset="img/frankie.webp" type="image/webp">
+                  <img
+                    src="img/frankie.jpg"
+                    width="342"
+                    height="239"
+                    alt="Frankie at the counter of his café"
+                    loading="lazy"
+                  >
+                </picture>
+                <figcaption>
+                  <strong>Frankie</strong>
+                  <p>Member since <time datetime="2016">2016</time></p>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <picture>
+                  <source srcset="img/camile.webp" type="image/webp">
+                  <img
+                    src="img/camile.jpg"
+                    width="684"
+                    height="478"
+                    alt="Camile arranging flowers in her shop"
+                    loading="lazy"
+                  >
+                </picture>
+                <figcaption>
+                  <strong>Camile</strong>
+                  <p>Member since <time datetime="2012">2012</time></p>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <picture>
+                  <source srcset="img/elayne.webp" type="image/webp">
+                  <img
+                    src="img/elayne.jpg"
+                    width="682"
+                    height="478"
+                    alt="Elayne smiling at a table by a window"
+                    loading="lazy"
+                  >
+                </picture>
+                <figcaption>
+                  <strong>Elayne</strong>
+                  <p>Member since <time datetime="2018">2018</time></p>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+          <h2 class="signup-title" id="signup-title">
+            Learn how others are reaching their audience easier than ever before.
+          </h2>
+          <form class="signup" id="signup" action="#signup" aria-labelledby="signup-title">
+            <label class="sr-only" for="email">Enter your email</label>
+            <input
+              type="email"
+              id="email"
+              autocomplete="email"
+              placeholder="Enter your email"
+              required
+            >
+            <button class="button" type="submit">JOIN OUR LIST</button>
+            <p role="status" hidden>Thanks! Email received.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="partners" id="partners">
+        <div class="container partners-inner">
+          <h2>All the best brands already use us.</h2>
+          <ul class="logos">
+            <li>
+              <img src="img/last-knight.png" width="160" height="33" alt="Last Knight Paris" loading="lazy">
+            </li>
+            <li>
+              <img src="img/dragon-eye.png" width="85" height="44" alt="Dragon Eye Vodka" loading="lazy">
+            </li>
+            <li>
+              <img src="img/quest.png" width="145" height="48" alt="Quest AI" loading="lazy">
+            </li>
+            <li>
+              <img src="img/radiotee.png" width="141" height="25" alt="RadioTee" loading="lazy">
+            </li>
+            <li>
+              <img src="img/gamecommerce.png" width="138" height="22" alt="GameCommerce" loading="lazy">
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <div class="container pricing-inner">
+          <h2>Get started today!</h2>
+          <a class="button button-light" href="#signup">PICK A PLAN</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <a class="brand" href="#top">
+          <img src="img/mail.png" width="180" height="98" alt="">
+          NinjaMail
+        </a>
+        <nav class="footer-nav" aria-labelledby="footer-links">
+          <h2 class="sr-only" id="footer-links">Footer navigation</h2>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#partners">Partners</a></li>
+          </ul>
+          <ul>
+            <li>About Us</li>
+            <li><a href="grid.html">Grid Lab</a></li>
+            <li>Tutorials</li>
+            <li>Resources</li>
+            <li>Help Center</li>
+            <li>Templates</li>
+            <li><a href="#case-studies">Case Studies</a></li>
+          </ul>
+          <ul>
+            <li>Medium</li>
+            <li>Twitter</li>
+            <li>Facebook</li>
+            <li>Instagram</li>
+            <li>LinkedIn</li>
+          </ul>
+          <ul>
+            <li>Contact Us</li>
+            <li>Slack</li>
+            <li>Jobs</li>
+          </ul>
+        </nav>
+        <hr>
+        <p>NinjaMail is a sample project for Quest AI. © 2019 Quest AI, All rights reserved.</p>
+        <ul class="legal">
+          <li>Terms &amp; Conditions</li>
+          <li>Privacy Policy</li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

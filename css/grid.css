@@ -1,0 +1,432 @@
+/* Лабораторная работа № 6. Общие стили, шапка и подвал — в style.css. */
+.grid-lab {
+  --paper: #f7f6ef;
+  --ink: #0b0b0b;
+  --red: #d60c06;
+  --yellow: #f2ce00;
+  --soft-green: #eef6f1;
+  --muted: #435c53;
+  --chart-green: #17734f;
+  --chart-blue: #3561a0;
+  --chart-gold: #eca648;
+  --chart-line: #d4e2db;
+  --space: clamp(5rem, 7vw, 9.6rem);
+}
+
+.grid-lab section {
+  padding-block: var(--space);
+}
+
+.eyebrow {
+  display: grid;
+  grid-template-columns: 3.6rem auto;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0 0 1.8rem;
+  color: var(--deep-green);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  height: 0.35rem;
+  background-color: var(--green);
+}
+
+.grid-lab h2 {
+  font-size: clamp(3.2rem, 4vw, 5.2rem);
+  line-height: 1.1;
+}
+
+/* 1. Композиция по образцу Пита Мондриана. */
+.study {
+  background-color: var(--paper);
+}
+
+.study-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(3rem, 7vw, 10rem);
+}
+
+.study h2 {
+  font-size: clamp(4rem, 5.4vw, 7.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.credit {
+  margin: 2rem 0;
+  font-weight: 800;
+}
+
+.study-note,
+.report-note {
+  color: var(--muted);
+  font-size: 1.7rem;
+  line-height: 1.55;
+}
+
+.study-note {
+  max-width: 39rem;
+  margin: 0;
+}
+
+.explore {
+  display: inline-grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 3rem;
+  padding-block: 0.6rem;
+  color: var(--forest);
+  font-size: 1.6rem;
+  font-weight: 800;
+  border-bottom: 0.3rem solid var(--green);
+}
+
+.explore span {
+  font-family: Arial, sans-serif;
+  font-size: 2rem;
+}
+
+/* Чёрный фон виден в промежутках между прямоугольниками. */
+.painting {
+  display: grid;
+  grid-template-columns: 18fr 36fr 23fr 19fr;
+  grid-template-rows: 6fr 35fr 35fr 16fr;
+  gap: 2.3%;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--ink);
+  box-shadow: 0 1.6rem 3.4rem var(--shadow);
+}
+
+.painting span {
+  background-color: var(--paper);
+}
+
+.painting .top-white {
+  grid-column: 1 / 3;
+}
+
+.painting .top-yellow,
+.painting .yellow {
+  grid-column: 3 / 5;
+  background-color: var(--yellow);
+}
+
+.painting .red {
+  grid-column: 1 / 3;
+  grid-row: 2 / 4;
+  background-color: var(--red);
+}
+
+.painting .black {
+  grid-column: 1;
+  grid-row: 4;
+  background-color: var(--ink);
+}
+
+.painting .bottom-white {
+  grid-column: 3 / 5;
+  grid-row: 4;
+}
+
+/* 2. Внешняя сетка с именованными областями. */
+.report-note {
+  margin: 1.4rem 0 3.6rem;
+}
+
+.dashboard {
+  --gap: clamp(1rem, 1.5vw, 2rem);
+  display: grid;
+  grid-template-areas: "sidebar reports";
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 5fr);
+  gap: var(--gap);
+}
+
+.sidebar {
+  grid-area: sidebar;
+  padding: 2.6rem 1.8rem;
+  background-color: var(--forest);
+  color: var(--white);
+}
+
+.sidebar h3 {
+  margin: 0 0 1.5rem;
+  font-size: 2.1rem;
+  font-weight: 900;
+}
+
+.sidebar a {
+  display: block;
+  padding-block: 1.5rem;
+  border-top: 0.1rem solid rgb(255 255 255 / 24%);
+  color: var(--white);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.sidebar a:hover,
+.sidebar a:focus-visible {
+  color: var(--mint);
+  text-decoration: underline;
+  outline-color: var(--white);
+}
+
+/* Вложенная сетка. Ряды занимают 6, 2 + 2 + 2 и 3 + 3 колонки. */
+.charts {
+  grid-area: reports;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--gap);
+}
+
+.chart {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.2rem, 1.8vw, 2.4rem);
+  border: 0.1rem solid var(--chart-line);
+  background-color: var(--white);
+}
+
+.chart:target {
+  outline: 0.3rem solid var(--deep-green);
+  outline-offset: -0.3rem;
+  background-color: var(--soft-green);
+}
+
+.chart figcaption {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.chart figcaption strong {
+  display: block;
+  margin-block: 0.3rem 1.6rem;
+  font-size: clamp(2.4rem, 3vw, 3.8rem);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--black);
+}
+
+.overview {
+  grid-column: 1 / -1;
+}
+
+.metric {
+  grid-column: span 2;
+}
+
+.overview img,
+.metric img {
+  width: 100%;
+  height: auto;
+}
+
+.breakdown {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.breakdown figcaption {
+  grid-column: 1 / -1;
+}
+
+.breakdown img {
+  width: 100%;
+  max-width: 14rem;
+  justify-self: center;
+}
+
+.legend {
+  display: grid;
+  gap: 1rem;
+  font-size: 1.45rem;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 0.85rem 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.legend li::before {
+  content: "";
+  width: 0.85rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--chart-green);
+}
+
+.legend li:nth-child(2)::before {
+  background-color: var(--chart-blue);
+}
+
+.legend li:nth-child(3)::before {
+  background-color: var(--chart-gold);
+}
+
+/* 3. RAM — repeat, auto-fit и minmax. Браузер создаёт строки автоматически. */
+.gallery {
+  background-color: var(--soft-green);
+}
+
+.gallery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: clamp(1.6rem, 2vw, 2.6rem);
+  margin-top: 3.6rem;
+}
+
+/* Фотография, затемнение и ссылка занимают одну ячейку. */
+.gallery-list li {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1;
+  background-color: var(--forest);
+}
+
+.gallery-list img,
+.gallery-list li::after,
+.gallery-list a {
+  grid-area: 1 / 1;
+}
+
+.gallery-list img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-list li::after {
+  content: "";
+  background-color: rgb(0 0 0 / 14%);
+}
+
+.gallery-list a {
+  place-self: center;
+  z-index: 1;
+  padding: 1.3rem 2.2rem;
+  background-color: var(--white);
+  color: var(--forest);
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.gallery-list a:hover,
+.gallery-list a:focus-visible {
+  background-color: var(--forest);
+  color: var(--white);
+  outline-color: var(--white);
+}
+
+@media (max-width: 58em) {
+  .dashboard {
+    grid-template-areas:
+      "sidebar"
+      "reports";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: 1rem;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .sidebar ul {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    text-align: center;
+  }
+
+  .sidebar a {
+    padding: 1.2rem 0;
+    border: 0;
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 44em) {
+  .study-inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 3.6rem;
+  }
+
+  .study-text,
+  .painting {
+    width: min(100%, 46rem);
+  }
+
+  .study h2 {
+    font-size: clamp(4rem, 10vw, 6rem);
+  }
+
+  .study-note,
+  .report-note {
+    font-size: 1.5rem;
+  }
+
+  .sidebar ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .breakdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .breakdown img {
+    max-width: 10rem;
+  }
+}
+
+@media (max-width: 40em) {
+  .dashboard {
+    --gap: 0.8rem;
+  }
+
+  .chart {
+    padding: clamp(0.7rem, 2.4vw, 1.4rem);
+  }
+
+  .chart figcaption,
+  .legend {
+    font-size: clamp(1.2rem, 3.1vw, 1.4rem);
+  }
+
+  .chart figcaption strong {
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
+    margin-bottom: 1rem;
+  }
+
+  .overview figcaption strong {
+    font-size: 2.8rem;
+  }
+
+  .breakdown {
+    align-content: start;
+    grid-template-rows: 3.3rem auto auto;
+    gap: 1rem;
+  }
+
+  .legend li {
+    gap: 0.45rem;
+  }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grid Lab — NinjaMail</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/grid.css">
+  </head>
+  <body>
+    <header id="top" class="site-header">
+      <div class="container site-header-inner">
+        <a class="brand" href="index.html#top">
+          <img src="img/mail.png" width="180" height="98" alt="">
+          NinjaMail
+        </a>
+        <nav class="main-nav" aria-labelledby="main-links">
+          <h2 class="sr-only" id="main-links">Main navigation</h2>
+          <ul>
+            <li><a href="index.html#features">FEATURES</a></li>
+            <li><a href="index.html#pricing">PRICING</a></li>
+            <li><a href="index.html#services">SERVICES</a></li>
+            <li><a href="index.html#partners">PARTNERS</a></li>
+          </ul>
+        </nav>
+        <a class="button button-small" href="index.html#signup">SIGN UP FREE</a>
+      </div>
+    </header>
+
+    <main class="grid-lab">
+      <h1 class="sr-only">NinjaMail Grid Lab</h1>
+
+      <section class="study" id="art" aria-labelledby="art-heading">
+        <div class="container study-inner">
+          <div class="study-text">
+            <p class="eyebrow">01 &nbsp; / &nbsp; Art study</p>
+            <h2 id="art-heading">Red, yellow <br>&amp; black</h2>
+            <p class="credit">After Piet Mondrian</p>
+            <p class="study-note">
+              Follow the black lines. A narrow strip of yellow sits above a
+              larger yellow block, while a single red rectangle spans two rows.
+            </p>
+            <a class="explore" href="#dashboard">Explore the dashboard <span aria-hidden="true">↓</span></a>
+          </div>
+          <div
+            class="painting"
+            role="img"
+            aria-label="Mondrian study with a large red panel on the left, yellow on the right, and black and white blocks below."
+          >
+            <span class="top-white"></span>
+            <span class="top-yellow"></span>
+            <span class="red"></span>
+            <span class="yellow"></span>
+            <span></span>
+            <span></span>
+            <span class="black"></span>
+            <span></span>
+            <span class="bottom-white"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="reports" id="dashboard" aria-labelledby="report-heading">
+        <div class="container">
+          <p class="eyebrow">02 &nbsp; / &nbsp; Analytics</p>
+          <h2 id="report-heading">Campaign dashboard</h2>
+          <p class="report-note">Sample data for one week, Monday through Sunday</p>
+
+          <div class="dashboard">
+            <nav class="sidebar" aria-label="Campaign reports">
+              <h3>Reports</h3>
+              <ul>
+                <li><a href="#delivered">Delivery</a></li>
+                <li><a href="#opens">Opens</a></li>
+                <li><a href="#clicks">Clicks</a></li>
+                <li><a href="#signups">Signups</a></li>
+                <li><a href="#devices">Devices</a></li>
+                <li><a href="#sources">Sources</a></li>
+              </ul>
+            </nav>
+
+            <!-- Графики созданы в QuickChart по учебным данным. -->
+            <div class="charts">
+              <figure class="chart overview" id="delivered">
+                <figcaption>Emails delivered <strong>42,800</strong></figcaption>
+                <picture>
+                  <source media="(max-width: 40em)" srcset="img/charts/delivered-small.svg">
+                  <img
+                    src="img/charts/delivered.svg"
+                    width="780"
+                    height="195"
+                    alt="Daily deliveries from Monday to Sunday: 4,200, 6,100, 4,800, 7,250, 5,450, 6,900 and 8,100."
+                  >
+                </picture>
+              </figure>
+
+              <figure class="chart metric" id="opens">
+                <figcaption>Opens <strong>16,500</strong></figcaption>
+                <img
+                  src="img/charts/opens.svg"
+                  width="224"
+                  height="68"
+                  alt="Daily opens from Monday to Sunday: 1,500, 2,400, 1,900, 2,800, 2,100, 2,600 and 3,200."
+                >
+              </figure>
+
+              <figure class="chart metric" id="clicks">
+                <figcaption>Clicks <strong>2,640</strong></figcaption>
+                <img
+                  src="img/charts/clicks.svg"
+                  width="224"
+                  height="68"
+                  alt="Daily clicks from Monday to Sunday: 280, 320, 290, 430, 350, 460 and 510."
+                >
+              </figure>
+
+              <figure class="chart metric" id="signups">
+                <figcaption>Signups <strong>278</strong></figcaption>
+                <img
+                  src="img/charts/signups.svg"
+                  width="224"
+                  height="68"
+                  alt="Daily signups from Monday to Sunday: 24, 32, 28, 47, 37, 48 and 62."
+                >
+              </figure>
+
+              <figure class="chart breakdown" id="devices">
+                <figcaption>Opens by device</figcaption>
+                <img src="img/charts/devices.svg" width="152" height="152" alt="">
+                <ul class="legend">
+                  <li>Mobile <strong>58%</strong></li>
+                  <li>Desktop <strong>34%</strong></li>
+                  <li>Tablet <strong>8%</strong></li>
+                </ul>
+              </figure>
+
+              <figure class="chart breakdown" id="sources">
+                <figcaption>Signup sources</figcaption>
+                <img src="img/charts/sources.svg" width="152" height="152" alt="">
+                <ul class="legend">
+                  <li>Website <strong>50%</strong></li>
+                  <li>Referral <strong>32%</strong></li>
+                  <li>Social <strong>18%</strong></li>
+                </ul>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <p class="eyebrow">03 &nbsp; / &nbsp; Photography</p>
+          <h2 id="gallery-heading">Behind the campaigns</h2>
+          <ul class="gallery-list">
+            <li>
+              <img
+                src="img/gallery/frankie.webp"
+                alt="Frankie at the café counter"
+                width="239"
+                height="239"
+                loading="lazy"
+              >
+              <a href="img/frankie.jpg" aria-label="View photo of Frankie at the café">View photo</a>
+            </li>
+            <li>
+              <img
+                src="img/gallery/team.webp"
+                alt="Three colleagues reviewing a campaign"
+                width="498"
+                height="498"
+                loading="lazy"
+              >
+              <a href="img/team.jpg" aria-label="View photo of the team">View photo</a>
+            </li>
+            <li>
+              <img
+                src="img/gallery/camile.webp"
+                alt="Camile arranging flowers"
+                width="478"
+                height="478"
+                loading="lazy"
+              >
+              <a href="img/camile.jpg" aria-label="View photo of Camile in the flower shop">View photo</a>
+            </li>
+            <li>
+              <img
+                src="img/gallery/campaign.webp"
+                alt="A woman working on her laptop"
+                width="640"
+                height="640"
+                loading="lazy"
+              >
+              <a href="img/campaign.jpg" aria-label="View photo of the campaign creator">View photo</a>
+            </li>
+            <li>
+              <img
+                src="img/gallery/elayne.webp"
+                alt="Elayne smiling at a table by a window"
+                width="478"
+                height="478"
+                loading="lazy"
+              >
+              <a href="img/elayne.jpg" aria-label="View photo of Elayne">View photo</a>
+            </li>
+            <li>
+              <img
+                src="img/gallery/mobile.webp"
+                alt="A customer reading a message on her phone"
+                width="506"
+                height="506"
+                loading="lazy"
+              >
+              <a href="img/mobile.jpg" aria-label="View photo of a customer">View photo</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <a class="brand" href="index.html#top">
+          <img src="img/mail.png" width="180" height="98" alt="">
+          NinjaMail
+        </a>
+        <nav class="footer-nav" aria-labelledby="footer-links">
+          <h2 class="sr-only" id="footer-links">Footer navigation</h2>
+          <ul>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#partners">Partners</a></li>
+          </ul>
+          <ul>
+            <li>About Us</li>
+            <li><a href="grid.html" aria-current="page">Grid Lab</a></li>
+            <li>Tutorials</li>
+            <li>Resources</li>
+            <li>Help Center</li>
+            <li>Templates</li>
+            <li><a href="index.html#case-studies">Case Studies</a></li>
+          </ul>
+          <ul>
+            <li>Medium</li>
+            <li>Twitter</li>
+            <li>Facebook</li>
+            <li>Instagram</li>
+            <li>LinkedIn</li>
+          </ul>
+          <ul>
+            <li>Contact Us</li>
+            <li>Slack</li>
+            <li>Jobs</li>
+          </ul>
+        </nav>
+        <hr>
+        <p>NinjaMail is a sample project for Quest AI. © 2019 Quest AI, All rights reserved.</p>
+        <ul class="legal">
+          <li>Terms &amp; Conditions</li>
+          <li>Privacy Policy</li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,901 @@
+/* NinjaMail, макет № 7. Общие стили и Flexbox. */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair-display-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/raleway-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/raleway-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/raleway-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/raleway-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* При стандартных настройках браузера 1rem = 10px. */
+:root {
+  font-size: 62.5%;
+  box-sizing: border-box;
+  --gutter: clamp(1.6rem, 5vw, 6.4rem);
+  --green: #4ba87d;
+  --mint: #caeac7;
+  --black: #000;
+  --white: #fff;
+  --gray: #f7f7f7;
+  --line: #dbdbdb;
+  --border: #9f9f9f;
+  --scrim: rgba(0, 0, 0, 0.32);
+  --forest: #124a3b;
+  --deep-green: #20734f;
+  --shadow: rgba(15, 54, 38, 0.13);
+}
+
+/* В normalize.css у hr задан content-box. Переопределяем это правило. */
+*,
+*::before,
+*::after,
+hr {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: "Raleway", Arial, sans-serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.37;
+  color: var(--black);
+  background-color: var(--white);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+}
+
+h1 {
+  font-size: 5.9rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 4.4rem;
+  line-height: 1.1;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: var(--black);
+  text-decoration: none;
+}
+
+a[href]:hover {
+  color: var(--deep-green);
+}
+
+:focus-visible {
+  outline: 0.3rem solid var(--black);
+  outline-offset: 0.4rem;
+}
+
+/* Текст доступен для программ экранного доступа. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+/* 1088px для содержимого плюс два боковых поля. */
+.container {
+  width: 100%;
+  max-width: calc(108.8rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container > *,
+.services > *,
+.members > * {
+  min-width: 0;
+}
+
+section,
+[id] {
+  scroll-margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: min(20rem, 100%);
+  min-height: 4.4rem;
+  padding: 1.7rem 2rem;
+  font-size: 2.1rem;
+  font-family: inherit;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  background-color: var(--green);
+  border: 0.3rem solid var(--green);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.button-outline,
+.button-light {
+  color: var(--deep-green);
+  background-color: var(--white);
+}
+
+.button-light {
+  border-color: var(--white);
+}
+
+.button:hover,
+a.button:hover {
+  color: var(--white);
+  background-color: var(--forest);
+  border-color: var(--forest);
+}
+
+/* Шапка и навигация */
+.site-header-inner,
+.main-nav ul,
+.brand,
+.actions,
+.members,
+.signup,
+.legal {
+  display: flex;
+  align-items: center;
+}
+
+.site-header-inner {
+  max-width: calc(127rem + 2 * var(--gutter));
+  min-height: 10.2rem;
+  padding-block: 2rem;
+  flex-wrap: wrap;
+  gap: 2.4rem;
+}
+
+.brand {
+  gap: 0.8rem;
+  font-size: 3.5rem;
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+/* Растровые изображения не выходят за границы контейнеров. */
+picture,
+img {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+.brand img {
+  width: 1.7em;
+}
+
+/* Свободное место между логотипом и меню. */
+.site-header .brand {
+  margin-right: auto;
+}
+
+.main-nav ul {
+  flex-wrap: wrap;
+  gap: 1.8rem;
+}
+
+.main-nav a,
+.button-small {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.8rem;
+  border-bottom: 0.5rem solid var(--green);
+}
+
+.button-small {
+  min-width: 0;
+  padding: 0.8rem 1.8rem;
+}
+
+/* Первый экран */
+.hero {
+  padding-block: clamp(4rem, 7vw, 10rem) clamp(6rem, 12vw, 17rem);
+  background-color: var(--white);
+  background-image: url("../img/shapes.svg");
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: min(100%, 144rem) auto;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+
+.hero-text {
+  flex: 1 1 46%;
+  z-index: 1;
+  padding-block: 3.2rem;
+}
+
+.hero p {
+  max-width: 44rem;
+  margin: 2.4rem 0 3.6rem;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+/* Перекрытие двух колонок соответствует макету. */
+.hero-photo {
+  flex: 0 0 62.5%;
+  margin-left: -8.5%;
+  aspect-ratio: 680 / 383;
+  background-color: var(--gray);
+  box-shadow: 0 0.8rem 2rem var(--shadow);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+/* Демо и возможности */
+.demo,
+.stories,
+.partners,
+.pricing {
+  text-align: center;
+}
+
+/* Секции остаются в нормальном потоке. Ограничиваем ширину, а не высоту текста. */
+.demo {
+  padding-top: clamp(2rem, 7vw, 10rem);
+  background-color: var(--gray);
+  background-image:
+    linear-gradient(174deg, var(--white) 19%, transparent 19.2%),
+    repeating-linear-gradient(135deg, transparent 0 4rem, rgba(0, 0, 0, 0.016) 4rem 8rem);
+}
+
+.demo-inner {
+  max-width: 94.4rem;
+  min-height: clamp(24rem, 51vw, 53.1rem);
+  margin-inline: auto;
+  padding: 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  color: var(--white);
+  background-color: var(--forest);
+  background-image:
+    linear-gradient(var(--scrim), var(--scrim)),
+    url("../img/street.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.demo h2,
+.pricing h2 {
+  font-size: 6rem;
+  line-height: 1.33;
+}
+
+.features {
+  padding-block: clamp(4rem, 7vw, 10rem) clamp(7rem, 12vw, 17rem);
+  background-color: var(--mint);
+  background-image:
+    url("../img/accents.svg"),
+    linear-gradient(171deg, var(--gray) 0 24%, transparent 24.2%),
+    linear-gradient(171deg, transparent 78%, var(--white) 78.2%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(100%, 144rem) auto, cover, cover;
+}
+
+/* Сначала в разметке идёт описание раздела. На широком экране оно справа. */
+.feature-content {
+  display: flex;
+  align-items: center;
+  gap: 4.6rem;
+}
+
+.intro {
+  flex: 1 1 0;
+}
+
+.intro h2 {
+  letter-spacing: -0.02em;
+}
+
+.services {
+  display: flex;
+  flex: 1.92 1 0;
+  order: -1;
+  align-items: flex-start;
+  gap: 4.7rem;
+}
+
+.services li {
+  --inset: 3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  padding-bottom: var(--inset);
+  font-size: 1.6rem;
+  line-height: 1.625;
+  background-color: var(--white);
+  box-shadow: 0 0.5rem 1.2rem var(--shadow);
+}
+
+.services li + li {
+  margin-top: 8.8rem;
+}
+
+.services img {
+  width: 100%;
+}
+
+.services p {
+  margin: 2.4rem var(--inset) 1.6rem;
+}
+
+.services a {
+  align-self: flex-start;
+  margin-inline: var(--inset);
+  color: var(--deep-green);
+  font-weight: 800;
+}
+
+.services a:hover {
+  text-decoration: underline;
+}
+
+/* Участники и форма подписки */
+.stories {
+  padding-bottom: clamp(4rem, 6vw, 8rem);
+}
+
+.members {
+  gap: 3.2rem;
+  margin-bottom: 5rem;
+  align-items: stretch;
+}
+
+.members li {
+  flex: 1 1 0;
+  text-align: left;
+}
+
+.members figure {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  aspect-ratio: 342 / 239;
+  min-height: 15rem;
+  color: var(--white);
+  background-color: var(--forest);
+}
+
+.members picture {
+  position: absolute;
+  inset: 0;
+}
+
+.members img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.members figcaption {
+  position: relative;
+  width: 100%;
+  padding: 5rem 2.6rem 1.8rem;
+  background-color: transparent;
+  background-image: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+}
+
+.members strong {
+  font-size: 3.4rem;
+  font-weight: 900;
+}
+
+.members p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.signup-title {
+  max-width: 88rem;
+  margin: auto;
+}
+
+.signup {
+  max-width: 67rem;
+  margin-inline: auto;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.6rem;
+  margin-top: 4rem;
+}
+
+.signup input {
+  flex: 1 1 28rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 42rem;
+  padding: 1.9rem 2.5rem;
+  border: 0.1rem solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--black);
+  background-color: var(--white);
+  font: inherit;
+  font-size: 2.1rem;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+}
+
+.signup input::placeholder {
+  color: var(--black);
+}
+
+.partners {
+  padding-bottom: clamp(5rem, 7vw, 10rem);
+}
+
+.partners h2 {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.logos {
+  max-width: 92.6rem;
+  margin: 6rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem 6.4rem;
+}
+
+.pricing-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.pricing {
+  padding-block: clamp(5rem, 7vw, 10rem);
+  color: var(--white);
+  background-color: var(--green);
+}
+
+/* Нижняя часть страницы */
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem 2rem;
+  padding-block: 6rem;
+  font-weight: 700;
+}
+
+.site-footer .brand {
+  font-size: 2.6rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3rem;
+  line-height: 1.8;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Разделитель занимает всю строку и переносит правовую информацию ниже. */
+.site-footer hr {
+  flex: 0 0 100%;
+  margin: 0;
+  border: 0;
+  border-top: 0.2rem solid var(--line);
+}
+
+.site-footer p,
+.legal {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.legal {
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+@media (min-width: 71.9375em) and (max-width: 80em) {
+  h1 {
+    font-size: 5.4rem;
+  }
+
+  .hero-photo {
+    flex-basis: 59%;
+    margin-left: -5%;
+  }
+}
+
+/* На планшете сохраняем две колонки первого экрана. */
+@media (max-width: 71.875em) {
+  body,
+  .footer-nav {
+    font-size: 1.6rem;
+  }
+
+  .site-header-inner {
+    min-height: 7rem;
+    padding-block: 1.4rem;
+    gap: 1rem;
+  }
+
+  .brand {
+    font-size: 2.4rem;
+  }
+
+  .main-nav ul {
+    gap: 1rem;
+  }
+
+  .main-nav a,
+  .button-small {
+    padding: 0.6rem;
+    font-size: 1.2rem;
+  }
+
+  .button-small {
+    min-height: 0;
+  }
+
+  .hero-text {
+    padding-block: 1.2rem;
+  }
+
+  .hero-photo {
+    flex-basis: 58%;
+    margin-left: -4%;
+  }
+
+  .hero p {
+    margin: 1.5rem 0 2.4rem;
+    font-size: 1.4rem;
+    max-width: 29rem;
+  }
+
+  .intro p,
+  .services li {
+    font-size: 1.4rem;
+  }
+
+  .services li + li {
+    margin-top: 5rem;
+  }
+
+  .members p {
+    font-size: 1.4rem;
+  }
+
+  h1 {
+    max-width: 33rem;
+    font-size: clamp(3.4rem, 4.5vw, 3.8rem);
+  }
+
+  h2 {
+    font-size: 3rem;
+  }
+
+  .actions {
+    gap: 1.4rem;
+  }
+
+  .button:not(.button-small) {
+    min-width: min(13rem, 100%);
+    font-size: 1.4rem;
+    padding: 1.2rem;
+  }
+
+  .demo h2,
+  .pricing h2 {
+    font-size: 4.2rem;
+  }
+
+  .feature-content,
+  .services,
+  .members,
+  .footer-nav {
+    gap: 1.5rem;
+  }
+
+  .members figcaption {
+    padding: 4rem 1.6rem 1.4rem;
+  }
+
+  .services li {
+    --inset: 1.6rem;
+  }
+
+  .services p {
+    margin-top: 1.5rem;
+  }
+
+  .logos {
+    gap: 2.6rem 4vw;
+    margin-top: 4rem;
+  }
+
+  .logos img {
+    max-width: 14vw;
+  }
+
+  .members strong {
+    font-size: 2.4rem;
+  }
+
+  .site-footer-inner {
+    gap: 3rem;
+    padding-block: 4rem;
+  }
+
+  .footer-nav {
+    flex-basis: 100%;
+  }
+
+  .legal {
+    gap: 2rem;
+  }
+}
+
+/* На узком экране фотография идёт сразу после заголовка. */
+@media (max-width: 47.5em) {
+  .main-nav {
+    display: none;
+  }
+
+  .hero {
+    padding-block: 2rem 4rem;
+    background-image: none;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Текст и фото становятся элементами одного flex-контейнера. */
+  .hero-text {
+    display: contents;
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 9.6vw, 3.6rem);
+    max-width: 34rem;
+    order: -2;
+  }
+
+  .hero p {
+    font-size: 1.6rem;
+    margin: 1.6rem 0 2.4rem;
+    max-width: 43rem;
+  }
+
+  .hero-photo {
+    order: -1;
+    flex: none;
+    width: 100%;
+    margin: 0.6rem 0 0;
+  }
+
+  .demo h2 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+  }
+
+  .demo-inner {
+    gap: 2rem;
+    min-height: 51vw;
+    padding: 3rem 1rem;
+  }
+
+  .pricing h2 {
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+  }
+
+  .features {
+    background-size: auto 100%, cover, cover;
+  }
+
+  .feature-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intro,
+  .services {
+    flex: none;
+  }
+
+  .services {
+    order: 0;
+  }
+
+  .services li + li {
+    margin-top: 0;
+  }
+
+  .members {
+    margin-bottom: 4rem;
+  }
+
+  .members strong {
+    font-size: 2.1rem;
+  }
+
+  .members figcaption {
+    padding: 3.2rem 1rem 1rem;
+  }
+
+  .logos img {
+    max-width: 32vw;
+  }
+
+  .signup {
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .signup input {
+    flex: none;
+    font-size: 1.6rem;
+    padding: 1.4rem;
+  }
+
+  .footer-nav {
+    font-size: 1.5rem;
+  }
+
+  .footer-nav ul {
+    flex: 0 0 calc(50% - 0.75rem);
+  }
+}
+
+@media (max-width: 35em) {
+  .brand {
+    font-size: clamp(1.9rem, 6.8vw, 2.2rem);
+  }
+
+  .button-small {
+    font-size: clamp(1rem, 3.4vw, 1.1rem);
+    letter-spacing: 0.04em;
+  }
+
+  .actions .button {
+    min-width: 0;
+    flex: 1 1 11rem;
+    font-size: 1.3rem;
+    padding: 1.2rem 0.4rem;
+  }
+
+  .services,
+  .members {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.4rem;
+  }
+
+  .services li,
+  .members li {
+    flex: none;
+  }
+
+  .services {
+    width: 100%;
+    max-width: 36rem;
+    align-self: center;
+  }
+
+  .members strong {
+    font-size: 2.6rem;
+  }
+
+  .members {
+    max-width: 37rem;
+    margin-inline: auto;
+  }
+
+  .members figcaption {
+    padding: 5rem 2rem 1.6rem;
+  }
+
+  .logos {
+    gap: 2.8rem 8vw;
+  }
+
+  .legal {
+    gap: 1.4rem;
+  }
+}
+
+/* Ссылка на работу с CSS Grid в общем подвале. */
+.footer-nav a[href="grid.html"] {
+  color: var(--deep-green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

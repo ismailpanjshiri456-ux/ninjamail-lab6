@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="740" viewBox="0 0 1440 740">
+  <g fill="#fff" opacity=".45">
+    <path d="M1296 128h61v61h-61zM41 137h17v17H41z"/>
+    <circle cx="230" cy="507" r="6"/>
+    <circle cx="1302" cy="501" r="6"/>
+    <circle cx="84" cy="687" r="6"/>
+  </g>
+  <path fill="#000" opacity=".06" transform="rotate(45 124 389)" d="M103 368h42v42h-42z"/>
+  <circle cx="1429" cy="363" r="19" fill="#afcbad"/>
+</svg>
